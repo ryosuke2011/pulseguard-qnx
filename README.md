@@ -17,6 +17,48 @@ detector bug (documented in RESULTS.md, fixed, and re-verified).
 Transport is QNX native IPC throughout (`name_attach` / `MsgSend` /
 `MsgReceive`) - no sockets, no shared files.
 
+```mermaid
+flowchart LR
+    subgraph SRC["Sample sources (ground truth known)"]
+        GEN["ecg-gen<br/>synthetic ECG, scenarios<br/>normal / tachy / brady / arrest / lead-off"]
+        FIL["ecg-file<br/>MIT-BIH replay (.f32)<br/>real patient ECG"]
+    end
+    MON["vitals-mon<br/>filter front end (HP 5 Hz, notch 50 Hz, LP 30 Hz)<br/>Pan-Tompkins + search-back QRS detection<br/>HR = median of last 16 RR<br/>alarm engine: TACHY / BRADY / ASYSTOLE<br/>lead-status classification (fault != asystole)<br/>per-batch latency accounting + histogram"]
+    LOG["vitals-log<br/>live display:<br/>ground truth vs detected"]
+    GEN -->|"MsgSend, 100 ms batches<br/>ClockCycles() stamp per batch"| MON
+    FIL -->|"MsgSend, same 100 ms batches"| MON
+    MON -->|"MsgSend, stats copies"| LOG
+    GEN -->|"MsgSend, truth"| LOG
+```
+
+### Why QNX is load-bearing here (not decoration)
+
+- **The latency budget exists because the transport is synchronous
+  message passing.** `MsgSend` blocks until `vitals-mon` has taken
+  the batch, so back-pressure is structural - there is no socket
+  buffer or queue that can silently fill while the monitor falls
+  behind. Every batch carries a `ClockCycles()` stamp taken at the
+  source, which is what makes the end-to-end budget (mean 116 us,
+  98.3% of batches < 250 us over 4,000 batches) auditable per
+  batch instead of estimated.
+- **Priority follows the message.** In Neutrino message passing
+  the receiving thread runs at the sender's priority while it
+  handles the message (priority inheritance is a property of the
+  kernel's IPC, not an add-on). The alarm path's timeliness
+  therefore does not depend on hand-tuned thread priorities
+  staying consistent across three processes.
+- **The display cannot take the detector down with it.**
+  `vitals-log` is a separate process that receives *copies* of the
+  stats; the processes share no memory. A fault in the display
+  path cannot corrupt detector state - for a patient monitor, the
+  alarm path has to be isolated from the presentation path, and
+  here that isolation is the process model itself, not a coding
+  convention.
+- **The microkernel keeps the timing surface small.** No part of
+  this pipeline runs in kernel space; the measured latency above
+  is the whole story - source stamp to monitor receipt - with no
+  monolithic-kernel subsystem in between.
+
 ## Verified results (QNX 8.0, QEMU x86_64 guest)
 
 | Scenario | Truth | Detected | Alarm |
@@ -80,6 +122,14 @@ was re-verified (Forge 9/9, soak unchanged). Full method,
 both runs' tables, and the failure analysis: RESULTS.md,
 "Real-data validation (MIT-BIH)".
 
+![Per-record MIT-BIH sensitivity and PPV, run 1 vs run 2](verification/realdata/per-record-results.png)
+
+*Every record, no cherry-picking: per-record sensitivity / PPV
+for the tuned detector (left) and the effect of the single
+tuning constant (right). Generated from the committed score
+CSVs by `tools/plot_realdata.py`; the hard records (203, 208,
+106, 228) are the ones on the left of both panels.*
+
 Reproduce it:
 
 ```sh
@@ -96,6 +146,24 @@ make                                        # -> build/ecg-file, build/vitals-mo
 python3 tools/run_realdata.py               # guest runs -> verification/realdata/*.log
 python3 tools/score_beats.py                # -> scores.csv/json + table
 ```
+
+## Verify it yourself
+
+- **Fastest path:** the committed QNX Forge guest report -
+  `forge-report/report.html` in this repository (9/9 PASS:
+  normal-72-exact, no-false-alarm, arrest-asystole,
+  arrest-not-leadoff, leadoff-detected, leadoff-not-asystole,
+  noisy-tachy-alarm, noisy-arrest-asystole,
+  noisy-arrest-not-leadoff). `./guest-test.sh` re-runs the same
+  suite on a guest.
+- **Synthetic claims:** `make`, then the run commands under
+  "Build & run" above; every scenario's expected output is the
+  table under "Verified results".
+- **Real-data claims:** the download / convert / replay / score
+  pipeline under "Real-data validation (MIT-BIH)" above
+  regenerates `verification/realdata/scores.csv`, and
+  `python3 tools/plot_realdata.py` regenerates the chart from
+  the committed CSVs.
 
 ## Honest limits
 

@@ -59,6 +59,23 @@ flowchart LR
   is the whole story - source stamp to monitor receipt - with no
   monolithic-kernel subsystem in between.
 
+### Evidence of QNX use
+
+Every QNX mechanism this project relies on, and the source file
+that uses it. This table is the whole QNX surface of the project:
+there are no sockets, no shared memory, and no resource-manager
+framework anywhere in `src/`.
+
+| QNX area | API / mechanism | Where |
+|---|---|---|
+| Message passing (send side) | `MsgSend()` - blocks until the receiver replies, so back-pressure is structural | [src/ecg_gen.c](src/ecg_gen.c#L132), [src/ecg_file.c](src/ecg_file.c#L55) (ECG batches); [src/vitals_mon.c](src/vitals_mon.c#L375) (stats copies to the display) |
+| Message passing (receive side) | `MsgReceive()` / `MsgReply()` server loops | [src/vitals_mon.c](src/vitals_mon.c#L338), [src/vitals_log.c](src/vitals_log.c#L16) |
+| Global name service | `name_attach()` registers `vitals-mon` / `vitals-log`; `name_open()` looks them up (names defined in [src/pulseguard.h](src/pulseguard.h#L13)) | [src/vitals_mon.c](src/vitals_mon.c#L331), [src/vitals_log.c](src/vitals_log.c#L10); lookups in [src/ecg_gen.c](src/ecg_gen.c#L73), [src/ecg_file.c](src/ecg_file.c#L41), [src/vitals_mon.c](src/vitals_mon.c#L364) |
+| Real-time clock | `ClockCycles()` stamps the first sample of every batch at the source and timestamps receipt in the monitor - the per-batch latency accounting | [src/ecg_gen.c](src/ecg_gen.c#L130), [src/ecg_file.c](src/ecg_file.c#L53), [src/vitals_mon.c](src/vitals_mon.c#L342); stamp field in [src/pulseguard.h](src/pulseguard.h#L25) |
+| System page | `SYSPAGE_ENTRY(qtime)->cycles_per_sec` converts cycle stamps to microseconds | [src/vitals_mon.c](src/vitals_mon.c#L333) |
+| Priority inheritance | A property of Neutrino synchronous IPC, not a separate call: while `vitals-mon` handles a message it runs at the sender's priority. It applies to every `MsgSend` / `MsgReceive` pair above | (all message-passing rows) |
+| Microkernel process model | Three separate processes (`ecg-gen` / `ecg-file`, `vitals-mon`, `vitals-log`) with no shared memory; the display receives copies and cannot corrupt detector state | [src/ecg_gen.c](src/ecg_gen.c), [src/ecg_file.c](src/ecg_file.c), [src/vitals_mon.c](src/vitals_mon.c), [src/vitals_log.c](src/vitals_log.c) |
+
 ## Verified results (QNX 8.0, QEMU x86_64 guest)
 
 | Scenario | Truth | Detected | Alarm |
@@ -164,6 +181,48 @@ python3 tools/score_beats.py                # -> scores.csv/json + table
   regenerates `verification/realdata/scores.csv`, and
   `python3 tools/plot_realdata.py` regenerates the chart from
   the committed CSVs.
+
+## How AI was used
+
+This project was designed and directed by the human entrant and
+implemented with an AI coding agent (Claude, Anthropic). The
+split, stated plainly:
+
+**Decided by the human**
+
+- The system design: the three-process split, the message
+  protocol (100 ms batches, each stamped with `ClockCycles()`
+  at the source), and the alarm semantics - including the rule
+  that a dead channel is a technical fault (LEAD OFF), never
+  asystole.
+- The verification protocol, fixed in advance: the scenario set
+  with known ground truth, and for the real-data run the list
+  of 35 MIT-BIH records and the AAMI +/-150 ms scoring window
+  were all fixed before the first real-data run. Both runs are
+  published.
+- The judgment calls: a detector change was accepted only when
+  the full synthetic suite re-verified afterwards (Forge 9/9,
+  soak unchanged); the one tuning change after the MIT-BIH run
+  (noise-memory decay 0.9995 -> 0.9990) is a single
+  standard-parameter change chosen by a documented A/B, not
+  fitted per record.
+- The publication policy: failures are published with their
+  diagnoses and fixes - the soak-test threshold bug, the false
+  ASYSTOLE cell, the hard MIT-BIH records at Se 0.74-0.81 -
+  not edited out.
+
+**Done by the AI agent, under that direction**
+
+- Implementation: the C sources in `src/`, the build and guest
+  test scripts (`guest-test.sh`), the scoring and charting
+  tools (`tools/score_beats.py`, `tools/plot_realdata.py`),
+  and the documentation drafts.
+- Every number in this README is machine output: measured by
+  running the code on the QNX 8.0 guest, or produced by the
+  committed scoring pipeline for the MIT-BIH run. Nothing is
+  estimated.
+- The demo video's narration is text-to-speech; its frames are
+  captures of real guest runs.
 
 ## Honest limits
 

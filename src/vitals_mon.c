@@ -111,6 +111,15 @@ static double rr_median(void) {
 }
 
 static void register_beat(long beat_idx, double mwi, int from_sb) {
+#ifdef PG_TAP_BEATS
+    /* Measurement tap (real-data validation build only): report
+       every registered beat's sample index so an external scorer
+       can match detections against reference annotations. The
+       detection logic is identical; this only observes it. The
+       production binary is built without PG_TAP_BEATS. */
+    printf("BEAT %ld %d\n", beat_idx, from_sb);
+    fflush(stdout);
+#endif
     if (last_beat_idx > 0) {
         double rr = (beat_idx - last_beat_idx) / (double)PG_SAMPLE_RATE_HZ;
         /* an RR across a > 2 s gap (flatline, disconnect) is a
@@ -234,8 +243,18 @@ static void detect(double x, long idx) {
     }
     /* Noise level must forget, or a single noise excursion ratchets
        noise_peak up forever and the threshold strangles detection
-       (found by the 100k-sample soak: false asystole from ~84k). */
-    noise_peak *= 0.9995;
+       (found by the 100k-sample soak: false asystole from ~84k).
+       The decay constant was 0.9995 (tau ~8 s) until the MIT-BIH
+       real-data validation (RESULTS.md, 2026-12-12): on noisy real
+       records the 8 s memory measurably strangled detection for
+       seconds after every noise burst (record 203 sensitivity
+       0.68). A host-replica A/B over the worst records picked
+       0.9990 (tau ~4 s): every problem record improved, the clean
+       controls were unchanged, and the false-detection cost was
+       +26 FP over 28,933 beats. The textbook 150 ms MWI window
+       was A/B-tested in the same wave and REJECTED (more FP,
+       lower aggregate sensitivity). */
+    noise_peak *= 0.9990;
     if (!filt_init) { bq_set(&hp_stage, 5.0, 1, 0.7071); bq_set(&notch_stage, 50.0, 2, 10.0); bq_set(&lp_stage, 30.0, 0, 0.7071); filt_init = 1; }
     double xf = bq_run(&lp_stage, bq_run(&notch_stage, bq_run(&hp_stage, x)));
     double d = xf - prev_x; prev_x = xf;

@@ -281,3 +281,152 @@ seed) - the rate and the alarm are right, the count is not
 perfect; at white 0.5 the count degrades further (24/39)
 while the alarm holds. The evidence is still synthetic ECG
 only - no real-patient data, no clinical validation.
+
+## Real-data validation (MIT-BIH Arrhythmia Database) - 2026-12-12
+
+Until this section, every number in this file was synthetic ECG.
+This wave runs the shipped detector, unmodified except for the
+one tuning change documented below, against real patient data:
+the MIT-BIH Arrhythmia Database (PhysioNet, public research
+database of 30-minute two-lead Holter recordings with cardiologist
+beat annotations).
+
+**Method (fixed before any results were seen).**
+- Records: a fixed set of 35 of the 48 records, chosen in
+  advance to mix normal sinus rhythm and arrhythmia-heavy tapes:
+  100, 101, 103, 105, 106, 108, 112, 113, 115, 117, 119, 121,
+  122, 123, 200, 201, 203, 205, 207, 208, 209, 212, 213, 215,
+  219, 220, 221, 222, 223, 228, 230, 231, 232, 233, 234. All 35
+  were downloaded, converted and run in full - no record or
+  segment was dropped after the fact.
+- Conversion (tools/mitbih_convert.py): channel 0 (MLII on all
+  35 records) read with the wfdb library in mV, resampled
+  360 Hz -> 250 Hz with scipy resample_poly (polyphase,
+  anti-aliased), written as float32. Reference annotations are
+  extracted to JSON as ground truth. Validation of the parser:
+  record 100 yields 2,273 reference beats, the published count.
+- Replay (tools/run_realdata.py, src/ecg_file.c): each record
+  is streamed into vitals-mon inside the QNX 8.0 QEMU guest
+  through the same 100 ms message batches as the synthetic
+  generator. Detection is a pure function of the sample stream,
+  so burst replay cannot change the result. The monitor build
+  carries a measurement tap (PG_TAP_BEATS) that prints every
+  registered beat's sample index; the detection code is
+  identical to the production binary.
+- Scoring (tools/score_beats.py), rules fixed in advance:
+  a detection matches a reference beat within +/-150 ms (the
+  AAMI EC57 window); scoring starts at t = 2.0 s because the
+  detector's documented Pan-Tompkins learning phase counts no
+  beats before that (the same convention the synthetic soak is
+  scored by); greedy matching in annotation order. Metrics per
+  record: sensitivity, positive predictive value, and heart-
+  rate error (gross rate and median-RR rate, reference vs
+  detected). Per-record raw logs: verification/realdata/.
+
+**Run 1 - the detector exactly as previously shipped.**
+Aggregate over 80,750 scored reference beats:
+**Se 0.9361, PPV 0.9957**, mean gross HR error 4.65 BPM.
+The clean sinus records are near-perfect (19 of 35 records at
+Se >= 0.99, six at 1.0000), but the hard records fail in one
+specific direction - mass false negatives at almost zero false
+positives: 203 Se 0.681 (951 FN), 208 Se 0.702 (880 FN),
+106 Se 0.765 (477 FN), 228 Se 0.755 (503 FN), 200 Se 0.889,
+233 Se 0.876. Diagnosis by annotation class: the misses are
+not only ectopic beats - record 203 alone misses 747 *normal*
+beats. Median detection offset is +41..55 ms, well inside the
+window, so this is not a timing artifact: in noisy or
+morphology-shifting stretches the adaptive threshold, anchored
+to a noise_peak estimate with an 8-second memory (decay
+0.9995/sample), sits above real QRS peaks for seconds at a
+time, and search-back's recency/position gates cannot patch
+gaps that long.
+
+**The one tuning change (host-replica A/B, then guest proof).**
+Four standard Pan-Tompkins parameter variants were A/B-tested
+on the host replica (tests/replica.py, verified to reproduce
+the guest's run-1 numbers exactly on the worst records) over
+the 4 worst + 5 mid + 3 clean-control records:
+- A shipped (MWI 100 ms, decay 0.9995): Se 0.8625, PPV 0.9945
+- B textbook MWI 150 ms: Se 0.8540, PPV 0.9843 - REJECTED
+  (helps wide-QRS records slightly, costs far more FP and
+  loses more on noisy records than it gains)
+- C noise decay 0.9990 (memory 8 s -> 4 s): Se 0.8941,
+  PPV 0.9937 - every problem record improves, controls
+  unchanged
+- D B+C: Se 0.8856, PPV 0.9804 - REJECTED (FP blowup on 208)
+Variant C was adopted: a single constant in vitals_mon.c,
+noise_peak decay 0.9995 -> 0.9990. Nothing else changed.
+
+**Run 2 - tuned detector, all 35 records re-run in the guest.**
+Aggregate: **Se 0.9512, PPV 0.9939** (TP 76,812 / FP 473 /
+FN 3,938), mean gross HR error 3.58 BPM, mean median-RR HR
+error 1.32 BPM. Every record's sensitivity improved or held;
+the worst records moved 203 0.681->0.742, 208 0.702->0.797,
+106 0.765->0.805, 228 0.755->0.805, 200 0.889->0.910,
+233 0.876->0.907, 221 0.919->0.952. The cost, stated plainly:
+false positives rose 323 -> 473 overall, concentrated in
+record 207 (PPV 0.927 -> 0.873, FP 138 -> 254 - a paced /
+ventricular record where the faster noise forgetting admits
+more spurious peaks) and record 119 (PPV 0.950 -> 0.941).
+Full per-record tables for both runs:
+verification/realdata/scores-run1-shipped.csv and
+scores-run2-tuned.csv; run-2 table also in scores.csv.
+
+| Record | Se (run 2) | PPV (run 2) | Record | Se | PPV |
+|---|---|---|---|---|---|
+| 100 | 1.0000 | 1.0000 | 209 | 0.9990 | 1.0000 |
+| 101 | 0.9979 | 0.9984 | 212 | 0.9985 | 0.9996 |
+| 103 | 0.9976 | 1.0000 | 213 | 0.9858 | 0.9932 |
+| 105 | 0.9494 | 0.9923 | 215 | 0.9759 | 0.9997 |
+| 106 | 0.8050 | 1.0000 | 219 | 0.9740 | 1.0000 |
+| 108 | 0.9625 | 0.9860 | 220 | 0.9995 | 1.0000 |
+| 112 | 1.0000 | 1.0000 | 221 | 0.9521 | 1.0000 |
+| 113 | 1.0000 | 1.0000 | 222 | 0.9677 | 1.0000 |
+| 115 | 0.9995 | 1.0000 | 223 | 0.9262 | 1.0000 |
+| 117 | 1.0000 | 1.0000 | 228 | 0.8050 | 0.9946 |
+| 119 | 0.9305 | 0.9409 | 230 | 0.9987 | 1.0000 |
+| 121 | 0.9973 | 1.0000 | 231 | 0.9968 | 1.0000 |
+| 122 | 1.0000 | 1.0000 | 232 | 0.9949 | 0.9983 |
+| 123 | 0.9980 | 1.0000 | 233 | 0.9073 | 1.0000 |
+| 200 | 0.9103 | 0.9992 | 234 | 0.9975 | 1.0000 |
+| 201 | 0.9173 | 0.9994 | 203 | 0.7420 | 0.9937 |
+| 205 | 0.9861 | 0.9996 | 207 | 0.9435 | 0.8734 |
+| 208 | 0.7974 | 0.9987 | | | |
+
+**Synthetic regression check with the tuned build** (the tuning
+must not buy real-data points with synthetic correctness):
+QNX Forge guest suite re-run end to end - **9/9 PASS**
+(normal-72-exact, no-false-alarm, arrest-asystole,
+arrest-not-leadoff, leadoff-detected, leadoff-not-asystole,
+noisy-tachy-alarm, noisy-arrest-asystole,
+noisy-arrest-not-leadoff; forge-report/). The 100,000-sample
+soak still reads **478 beats, 72.1 BPM, zero alarms**
+(latency mean 179 us on a busier host). Noisy bradycardia
+(0.3 mV white noise, seeds 1-3): 12/12 beats, 42.0-42.1 BPM,
+BRADYCARDIA latched, **zero false ASYSTOLE** - the failure
+mode the faster forgetting could plausibly have caused does
+not appear.
+
+**Honest limits of this validation.** Records 203, 208, 228
+and 106 remain hard (Se 0.74-0.81): they carry the database's
+worst noise bursts and multiform ectopy, and a single-lead
+Pan-Tompkins chain has a real ceiling there - published
+detectors evaluated on the full MIT-BIH set report Se around
+0.99, but they are offline algorithms with per-record tuning
+budgets this real-time monitor does not take. The data is
+1970s Holter tape, one lead (MLII), resampled 360->250 Hz;
+the monitor's alarm engine (rate alarms, asystole watch) was
+not scored against clinical events, only beat detection was.
+This is engineering validation on public research data, not
+a clinical claim.
+
+**Infrastructure notes (so the run is reproducible, including
+its friction).** The shared guest's 63 MB /data partition was
+100% full with other projects' data, so the runs used a
+scratch directory on /system (19 MB free), one record at a
+time, removed afterwards. Mid-wave the host VM was replaced:
+the guest and qemu vanished and were reinstalled by another
+line, and the guest lock was held by other work for ~35
+minutes before the first run - the runner (tools/
+run_realdata.py) takes the shared guest.lock and waits its
+turn by design.

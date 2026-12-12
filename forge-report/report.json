@@ -1,17 +1,22 @@
 {
   "project": "qnx-pulseguard",
-  "started": "2026-12-11T18:51:04+0000",
+  "started": "2026-12-12T10:23:55+0000",
   "stages": {
     "build": {
       "ok": true,
       "rc": 0,
-      "seconds": 0.08,
+      "seconds": 0.05,
       "log_tail": [
         "make: Entering directory '/home/hatch/workspace/hackathon-relate/qnx-pulseguard'",
         "make: Nothing to be done for 'all'.",
         "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-pulseguard'"
       ],
       "artifacts": [
+        {
+          "file": "build/ecg-file",
+          "size": 13784,
+          "sha256": "c9e2eb0d8dc59831d9a5944ef37edf74cdff08ad28a99f4e6da934838f8183c4"
+        },
         {
           "file": "build/ecg-gen",
           "size": 13904,
@@ -25,27 +30,34 @@
         {
           "file": "build/vitals-mon",
           "size": 19192,
-          "sha256": "140315c3cbff0daeb21870b9d3f2cf9154e5cc7c2f50706c03b654a5fe80b6e4"
+          "sha256": "099513c4caabc1140bf882652edd10b1829756db3c4d83f6c0371890bd893dcd"
+        },
+        {
+          "file": "build/vitals-mon-tap",
+          "size": 19256,
+          "sha256": "3a32f5e9ee11cce185164b98ad859ed680f1e0cf3a8c7a8c01a3d6aab1c41e5c"
         }
       ]
     },
     "boot": {
       "ok": true,
       "reused": true,
-      "seconds": 0.01
+      "seconds": 0.0
     },
     "deploy": {
       "ok": true,
       "files": [
+        "build/ecg-file",
         "build/ecg-gen",
         "build/vitals-log",
         "build/vitals-mon",
+        "build/vitals-mon-tap",
         "guest-test.sh"
       ]
     },
     "test": {
       "ok": true,
-      "seconds": 76.35,
+      "seconds": 76.4,
       "results": [
         {
           "name": "normal-72-exact",

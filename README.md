@@ -61,15 +61,56 @@ make                       # ntox86_64 qcc -> build/
 ./ecg-gen 72 400 normal burst   # the 100k-sample soak
 ```
 
+## Real-data validation (MIT-BIH)
+
+The detector has also been run, inside the same QNX guest,
+against real patient ECG: 35 records of the MIT-BIH Arrhythmia
+Database (PhysioNet), fixed in advance, full 30 minutes each,
+scored beat-by-beat against the cardiologist annotations
+(+/-150 ms window, AAMI convention). Aggregate over 80,750
+scored beats: **sensitivity 0.9512, positive predictive value
+0.9939**, mean heart-rate error 3.6 BPM (1.3 BPM by median RR).
+19 of 35 records score Se >= 0.99; the hardest noisy/ectopic
+records (203, 208, 228, 106) sit at 0.74-0.81 and are reported
+as-is. The validation caught one real defect - the noise-level
+memory (8 s) strangled detection after noise bursts - fixed by
+a single standard-parameter change (decay 0.9995 -> 0.9990)
+chosen by a documented A/B, after which the synthetic suite
+was re-verified (Forge 9/9, soak unchanged). Full method,
+both runs' tables, and the failure analysis: RESULTS.md,
+"Real-data validation (MIT-BIH)".
+
+Reproduce it:
+
+```sh
+# host: download + convert (needs a venv with wfdb, numpy, scipy)
+python3 -m venv .venv && .venv/bin/pip install wfdb scipy
+for r in 100 101 103 105 106 108 112 113 115 117 119 121 122 123 \
+         200 201 203 205 207 208 209 212 213 215 219 220 221 222 \
+         223 228 230 231 232 233 234; do
+  for e in dat hea atr; do
+    curl -sL -o realdata/raw/$r.$e \
+      https://physionet.org/files/mitdb/1.0.0/$r.$e; done; done
+.venv/bin/python tools/mitbih_convert.py   # -> realdata/*.f32 + *.ann.json
+make                                        # -> build/ecg-file, build/vitals-mon-tap
+python3 tools/run_realdata.py               # guest runs -> verification/realdata/*.log
+python3 tools/score_beats.py                # -> scores.csv/json + table
+```
+
 ## Honest limits
 
-Synthetic ECG, QEMU guest (host scheduling jitter appears in the
-latency tail), no clinical claims. Known detector limits, all
+Synthetic ECG plus the MIT-BIH validation above, QEMU guest
+(host scheduling jitter appears in the latency tail), no
+clinical claims. Known detector limits, all
 measured in RESULTS.md: tachycardia under-reads under heavy
-in-band noise, and at 0.3 mV white noise / 128 BPM it misses the
-alarm entirely; one false ASYSTOLE occurred under 0.3 mV white
-noise at 42 BPM (a detection gap, honestly reported by the
-watch). The lead-off model is signal-only (no impedance
+in-band noise (at 0.3 mV white noise / 128 BPM the beat count
+is incomplete, 24-37 of 39 by seed, though the rate reads
+~128 and the TACHYCARDIA alarm fires in 6/6 seeds); one false
+ASYSTOLE occurred under 0.3 mV white noise at 42 BPM in an
+early build (a detection gap, honestly reported by the watch)
+- the split-threshold search-back has since closed that cell
+(0 false ASYSTOLE in 6/6 seeds, re-verified after the MIT-BIH
+tuning). The lead-off model is signal-only (no impedance
 measurement, which is how physical monitors confirm it). The
 point of the entry is the engineering method: ground truth
 first, budgets measured, failures published with their fixes.

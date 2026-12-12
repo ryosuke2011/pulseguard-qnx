@@ -18,12 +18,12 @@ pre { background: #f6f6f6; border: 1px solid #ddd; padding: 0.7em; overflow-x: a
 </style></head><body>
 <h1>QNX Forge report - qnx-pulseguard</h1>
 <p><span class="badge pass">PASS</span> all stages passed</p>
-<p class="meta">Started: 2026-12-11T18:51:04+0000</p>
+<p class="meta">Started: 2026-12-12T10:23:55+0000</p>
 <h2>Stages</h2><table><tr><th>Stage</th><th>Status</th><th>Seconds</th><th>Details</th></tr>
-<tr><td>build</td><td><span class="chip pass">OK</span></td><td>0.08</td><td>rc=0</td></tr>
-<tr><td>boot</td><td><span class="chip pass">OK</span></td><td>0.01</td><td>guest reused</td></tr>
-<tr><td>deploy</td><td><span class="chip pass">OK</span></td><td>-</td><td>4 files deployed</td></tr>
-<tr><td>test</td><td><span class="chip pass">OK</span></td><td>76.35</td><td></td></tr>
+<tr><td>build</td><td><span class="chip pass">OK</span></td><td>0.05</td><td>rc=0</td></tr>
+<tr><td>boot</td><td><span class="chip pass">OK</span></td><td>0.0</td><td>guest reused</td></tr>
+<tr><td>deploy</td><td><span class="chip pass">OK</span></td><td>-</td><td>6 files deployed</td></tr>
+<tr><td>test</td><td><span class="chip pass">OK</span></td><td>76.4</td><td></td></tr>
 </table>
 <h2>Guest test results (9/9 PASS)</h2>
 <table><tr><th>Result</th><th>Test</th></tr>
@@ -37,16 +37,20 @@ pre { background: #f6f6f6; border: 1px solid #ddd; padding: 0.7em; overflow-x: a
 <tr><td><span class="chip pass">PASS</span></td><td>noisy-arrest-asystole</td></tr>
 <tr><td><span class="chip pass">PASS</span></td><td>noisy-arrest-not-leadoff</td></tr>
 </table>
-<h2>Artifacts (3)</h2>
+<h2>Artifacts (5)</h2>
 <table><tr><th>File</th><th>Size</th><th>SHA-256</th></tr>
+<tr><td>build/ecg-file</td><td>13.5 KiB (13784 B)</td><td class="mono">c9e2eb0d8dc59831d9a5944ef37edf74cdff08ad28a99f4e6da934838f8183c4</td></tr>
 <tr><td>build/ecg-gen</td><td>13.6 KiB (13904 B)</td><td class="mono">6e4f8ae54baa5f57c9edab6a38909e658909335637e99502eda25c6656053955</td></tr>
 <tr><td>build/vitals-log</td><td>9.2 KiB (9432 B)</td><td class="mono">51148c0b1ba0e4512b2baf9667266a079104683b6302a372d89522735937535a</td></tr>
-<tr><td>build/vitals-mon</td><td>18.7 KiB (19192 B)</td><td class="mono">140315c3cbff0daeb21870b9d3f2cf9154e5cc7c2f50706c03b654a5fe80b6e4</td></tr>
+<tr><td>build/vitals-mon</td><td>18.7 KiB (19192 B)</td><td class="mono">099513c4caabc1140bf882652edd10b1829756db3c4d83f6c0371890bd893dcd</td></tr>
+<tr><td>build/vitals-mon-tap</td><td>18.8 KiB (19256 B)</td><td class="mono">3a32f5e9ee11cce185164b98ad859ed680f1e0cf3a8c7a8c01a3d6aab1c41e5c</td></tr>
 </table>
 <h2>Deployed files</h2><ul>
+<li>build/ecg-file</li>
 <li>build/ecg-gen</li>
 <li>build/vitals-log</li>
 <li>build/vitals-mon</li>
+<li>build/vitals-mon-tap</li>
 <li>guest-test.sh</li>
 </ul>
 <h2>Build log (tail)</h2><pre>make: Entering directory &#x27;/home/hatch/workspace/hackathon-relate/qnx-pulseguard&#x27;

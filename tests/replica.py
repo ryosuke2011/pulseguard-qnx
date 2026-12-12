@@ -259,7 +259,7 @@ class Detector:
             self.hp.reset(); self.notch.reset(); self.lp.reset()
             self.prev_x = 0.0; self.prev_d = 0.0
             return
-        self.noise_peak *= 0.9995
+        self.noise_peak *= 0.9990  # mirror of vitals_mon.c (MIT-BIH A/B, 2026-12-12)
         xf = self.lp.run(self.notch.run(self.hp.run(x)))
         d = xf - self.prev_x
         self.prev_x = xf

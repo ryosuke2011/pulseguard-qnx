@@ -3,3 +3,10 @@
 
 __pycache__/
 *.pyc
+
+# MIT-BIH raw downloads and converted waveforms (regenerable with
+# tools/mitbih_convert.py; ~130 MB. The annotation JSON extracts
+# and the guest logs ARE committed - they are the scoring input
+# and the evidence.)
+/realdata/raw/
+/realdata/*.f32

@@ -1,0 +1,16 @@
+boot: {'ok': True, 'reused': True, 'seconds': 0.01}
+guest disk before runs: ['/dev/shmem/pulsegua  No such file or directory', 'FORGE-END-RDCLEAN rc=0']
+Traceback (most recent call last):
+  File "/home/hatch/workspace/hackathon-relate/qnx-pulseguard/tools/run_realdata.py", line 141, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/hackathon-relate/qnx-pulseguard/tools/run_realdata.py", line 130, in main
+    deploy(con, [rec])
+  File "/home/hatch/workspace/hackathon-relate/qnx-pulseguard/tools/run_realdata.py", line 70, in deploy
+    assert "rc=0" in out, out[-300:]
+           ^^^^^^^^^^^^^
+AssertionError: # echo "FORGE-BEGIN-""RDBIN"; cd /dev/shmem/pulseguard-real && curl -s -O http://10.0.2.2:8902/build/ecg-file; echo "FORGE-END-""RDBIN" rc=$?
+FORGE-BEGIN-RDBIN
+ksh: cd: /dev/shmem/pulseguard-real - No such file or directory
+FORGE-END-RDBIN rc=1
+

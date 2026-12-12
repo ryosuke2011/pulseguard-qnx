@@ -1,0 +1,73 @@
+boot: {'ok': True, 'reused': True, 'seconds': 0.01}
+guest disk before runs: ['/dev/hd0t178                 76M       58M       18M      77%  /system/        ', 'FORGE-END-RDCLEAN rc=0']
+deployed data chunk 0: ['100']
+100: guest run 9s, captured 2270 BEAT lines
+deployed data chunk 0: ['101']
+101: guest run 7s, captured 1861 BEAT lines
+deployed data chunk 0: ['103']
+103: guest run 8s, captured 2077 BEAT lines
+deployed data chunk 0: ['105']
+105: guest run 8s, captured 2458 BEAT lines
+deployed data chunk 0: ['106']
+106: guest run 7s, captured 1631 BEAT lines
+deployed data chunk 0: ['108']
+108: guest run 7s, captured 1719 BEAT lines
+deployed data chunk 0: ['112']
+112: guest run 8s, captured 2536 BEAT lines
+deployed data chunk 0: ['113']
+113: guest run 7s, captured 1793 BEAT lines
+deployed data chunk 0: ['115']
+115: guest run 7s, captured 1950 BEAT lines
+deployed data chunk 0: ['117']
+117: guest run 7s, captured 1533 BEAT lines
+deployed data chunk 0: ['119']
+119: guest run 7s, captured 1963 BEAT lines
+deployed data chunk 0: ['121']
+121: guest run 8s, captured 1856 BEAT lines
+deployed data chunk 0: ['122']
+122: guest run 8s, captured 2473 BEAT lines
+deployed data chunk 0: ['123']
+123: guest run 7s, captured 1513 BEAT lines
+deployed data chunk 0: ['200']
+200: guest run 8s, captured 2367 BEAT lines
+deployed data chunk 0: ['201']
+201: guest run 7s, captured 1799 BEAT lines
+deployed data chunk 0: ['203']
+203: guest run 7s, captured 2223 BEAT lines
+deployed data chunk 0: ['205']
+205: guest run 7s, captured 2617 BEAT lines
+deployed data chunk 0: ['207']
+207: guest run 8s, captured 2007 BEAT lines
+deployed data chunk 0: ['208']
+208: guest run 7s, captured 2356 BEAT lines
+deployed data chunk 0: ['209']
+209: guest run 8s, captured 2999 BEAT lines
+deployed data chunk 0: ['212']
+212: guest run 8s, captured 2742 BEAT lines
+deployed data chunk 0: ['213']
+213: guest run 8s, captured 3223 BEAT lines
+deployed data chunk 0: ['215']
+215: guest run 9s, captured 3279 BEAT lines
+deployed data chunk 0: ['219']
+219: guest run 8s, captured 2096 BEAT lines
+deployed data chunk 0: ['220']
+220: guest run 12s, captured 2044 BEAT lines
+deployed data chunk 0: ['221']
+221: guest run 9s, captured 2308 BEAT lines
+deployed data chunk 0: ['222']
+222: guest run 8s, captured 2400 BEAT lines
+deployed data chunk 0: ['223']
+223: guest run 8s, captured 2411 BEAT lines
+deployed data chunk 0: ['228']
+228: guest run 8s, captured 1660 BEAT lines
+deployed data chunk 0: ['230']
+230: guest run 7s, captured 2250 BEAT lines
+deployed data chunk 0: ['231']
+231: guest run 7s, captured 1564 BEAT lines
+deployed data chunk 0: ['232']
+232: guest run 7s, captured 1773 BEAT lines
+deployed data chunk 0: ['233']
+233: guest run 8s, captured 2791 BEAT lines
+deployed data chunk 0: ['234']
+234: guest run 8s, captured 2743 BEAT lines
+all guest runs done; lock released

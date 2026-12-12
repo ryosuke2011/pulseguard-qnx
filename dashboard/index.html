@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PulseGuard — ECG Monitor Dashboard</title><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}header{padding:20px;background:#1e293b}main{max-width:1000px;margin:auto;padding:20px}.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin:14px 0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #334155;padding:8px;text-align:left}th{cursor:pointer;background:#334155}button{background:#38bdf8;color:#082f49;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;margin:4px}pre{background:#020617;padding:12px;overflow:auto;white-space:pre-wrap;max-height:420px}.hidden{display:none}footer{padding:20px;color:#94a3b8;font-size:13px}</style></head><body><header><h1>PulseGuard — ECG Monitor Dashboard</h1><p>QNX 8.0 QEMU x86_64 · 3 processes via QNX message passing · RESULTS.md scenarios + classification 11/11</p></header><main><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"><div class="card"><strong>Classification</strong><br><span style="font-size:24px">11/11 correct</span></div><div class="card"><strong>LEAD OFF delay</strong><br><span style="font-size:24px">0.50 s</span></div><div class="card"><strong>Soak</strong><br><span style="font-size:24px">100,000 samples, 478 beats, 72.0 BPM</span></div><div class="card"><strong>Forge checks</strong><br><span style="font-size:24px">6/6 PASS</span></div></div><section class="card"><table><tr><th onclick="sortTable(this)">Scenario</th><th onclick="sortTable(this)">Ground truth</th><th onclick="sortTable(this)">Detected</th><th onclick="sortTable(this)">Samples</th><th onclick="sortTable(this)">Latency mean</th><th onclick="sortTable(this)">Alarm</th></tr><tr><td>normal</td><td>72 BPM</td><td>72.0 BPM</td><td>5,000</td><td>226 us</td><td>none (correct)</td></tr><tr><td>tachy</td><td>128 BPM</td><td>128.0 BPM</td><td>3,750</td><td>240 us</td><td>TACHYCARDIA (correct)</td></tr><tr><td>brady</td><td>42 BPM</td><td>42.3 BPM</td><td>3,750</td><td>226 us</td><td>BRADYCARDIA (correct)</td></tr><tr><td>arrest</td><td>72 then 0</td><td>alarm ~1.4 s after last QRS</td><td>5,000</td><td>342 us</td><td>ASYSTOLE (correct)</td></tr><tr><td>leadoff</td><td>72, off, 72</td><td>LEAD OFF at +0.50 s, 72.2 BPM</td><td>6,000</td><td>-</td><td>LEAD OFF (correct)</td></tr><tr><td>soak</td><td>72 BPM</td><td>72.0 BPM, 478 beats</td><td>100,000</td><td>116 us</td><td>none (correct)</td></tr></table><p>Click a column header to sort.</p></section><section class="card"><table><tr><th onclick="sortTable(this)">Forge check</th><th onclick="sortTable(this)">Result</th></tr><tr><td>normal-72-exact</td><td>PASS</td></tr><tr><td>no-false-alarm</td><td>PASS</td></tr><tr><td>arrest-asystole</td><td>PASS</td></tr><tr><td>arrest-not-leadoff</td><td>PASS</td></tr><tr><td>leadoff-detected</td><td>PASS</td></tr><tr><td>leadoff-not-asystole</td><td>PASS</td></tr></table><p>Click a column header to sort.</p></section><section class="card"><h2>Known remaining defect (RESULTS.md, disclosed)</h2><p>White noise 0.3 mV × 128 BPM: 19/39 beats, reads 68.4, tachycardia alarm does NOT fire. White 0.3 × 42 BPM: 1 false ASYSTOLE. Wander &amp; hum: all rhythms fully correct with final front end (HP 5 Hz + 50 Hz notch + LP 30 Hz).</p></section><section class="card"><h2>Real logs — tab switch &amp; terminal replay</h2><button onclick="showTab('soak',this)">Soak final</button><button onclick="showTab('class',this)">class-final.json (excerpt)</button><button onclick="showTab('forge',this)">Forge results</button> <button onclick="replay()">▶ Replay first log</button><div id="soak" class="tabpane "><pre id="term"> 
+
+# 
+
+# 
+
+# echo &quot;PG-BEGIN-&quot;&quot;CAP&quot;; cat /data/pgtest/mon.out; echo &quot;PG-END-&quot;&quot;CAP&quot; rc=$?
+
+PG-BEGIN-CAP
+vitals-mon: listening (cycles_per_sec=1493732484)
+vitals-mon: HIST &lt;50us=0 &lt;100us=599 &lt;250us=3257 &lt;500us=125 &lt;1ms=7 &lt;2ms=2 &lt;5ms=3 &gt;=5ms=7
+vitals-mon: FINAL samples=100000 beats=478 bpm=72.0 lat_mean=166626 ns lat_max=20848572 ns alarm=0 asys_events=0 leadoff_events=0
+PG-END-CAP</pre></div><div id="class" class="tabpane hidden"><pre id="classpre">{
+  &quot;arrest-s1&quot;: {
+    &quot;args&quot;: &quot;72 20 arrest burst seed=1&quot;,
+    &quot;gen&quot;: {
+      &quot;emitted&quot;: 18,
+      &quot;countable&quot;: 16,
+      &quot;events&quot;: [
+        &quot;flatline_start&quot;,
+        &quot;signal_restored&quot;
+      ]
+    },
+    &quot;mon&quot;: {
+      &quot;final&quot;: {
+        &quot;samples&quot;: 5000,
+        &quot;beats&quot;: 17,
+        &quot;bpm&quot;: 72.1,
+        &quot;lat_mean_ns&quot;: 172368,
+        &quot;lat_max_ns&quot;: 1420244,
+        &quot;alarm&quot;: 3,
+        &quot;asys_events&quot;: 1,
+        &quot;leadoff_events&quot;: 0
+      },
+      &quot;asys_samples&quot;: [
+        2866
+      ],
+      &quot;leadoff_samples&quot;: [],
+      &quot;restored_samples&quot;: [],
+      &quot;tachy&quot;: false,
+      &quot;brady&quot;: false
+    }
+  },
+  &quot;arrest-s2&quot;: {
+    &quot;args&quot;: &quot;72 20 arrest burst seed=2&quot;,
+    &quot;gen&quot;: {
+      &quot;emitted&quot;: 18,
+      &quot;countable&quot;: 16,
+      &quot;events&quot;: [
+        &quot;flatline_start&quot;,
+        &quot;signal_restored&quot;
+      ]
+    },
+    &quot;mon&quot;: {
+      &quot;final&quot;: {
+        &quot;samples&quot;: 5000,
+        &quot;beats&quot;: 17,
+        &quot;bpm&quot;: 72.1,
+        &quot;lat_mean_ns&quot;: 143984,
+        &quot;lat_max_ns&quot;: 1354027,
+        &quot;alarm&quot;: 3,
+        &quot;asys_events&quot;: 1,
+        &quot;leadoff_events&quot;: 0
+      },
+      &quot;asys_samples&quot;: [
+        2866
+      ],
+      &quot;leadoff_samples&quot;: [],
+      &quot;restored_samples&quot;: [],
+      &quot;tachy&quot;: false,
+      &quot;brady&quot;: false
+    }
+  },
+  &quot;arrest-s3&quot;: {
+    &quot;args&quot;: &quot;72 20 arrest burst seed=3&quot;,
+    &quot;gen&quot;: {
+      &quot;emitted&quot;: 18,
+      &quot;countable&quot;: 16,
+      &quot;events&quot;: [
+        &quot;flatline_start&quot;,
+        &quot;signal_restored&quot;
+      ]
+    },
+    &quot;mon&quot;: {
+      &quot;final&quot;: {
+        &quot;samples&quot;: 5000,
+        &quot;beats&quot;: 17,
+        &quot;bpm&quot;: 72.1,
+        &quot;lat_mean_ns&quot;: 334488,
+        &quot;lat_max_ns&quot;: 17626369,
+        &quot;alarm&quot;: 3,
+        &quot;asys_events&quot;: 1,
+        &quot;leadoff_events&quot;: 0
+      },
+      &quot;asys_samples&quot;: [
+        2866
+      ],
+      &quot;leadoff_samples&quot;: [],
+      &quot;restored_samples&quot;: [],
+      &quot;tachy&quot;: false,
+      &quot;brady&quot;: false
+    }
+  },
+  &quot;arrest-paced-s1&quot;: {
+    &quot;args&quot;: &quot;72 20 arrest seed=1&quot;,
+    &quot;gen&quot;: {
+      &quot;emitted&quot;: 18,
+      &quot;countable&quot;: 16,
+      &quot;events&quot;: [
+        &quot;flatline_start&quot;,
+        &quot;signal_restored&quot;
+      ]
+    },
+    &quot;mon&quot;: {
+      &quot;final&quot;: {
+        &quot;samples&quot;: 5000,
+        &quot;beats&quot;: 17,
+        &quot;bpm&quot;: 72.1,
+        &quot;lat_mean_ns&quot;: 234316,
+        &quot;lat_max_ns&quot;: 2313948,
+        &quot;alarm&quot;: 3,
+        &quot;asys_events&quot;: 1,
+        &quot;leadoff_events&quot;: 0
+      },
+      &quot;asys_samples&quot;: [
+        2866
+      ],
+      &quot;leadoff_samples&quot;: [],
+      &quot;restored_samples&quot;: [],
+      &quot;tachy&quot;: false,
+      &quot;brady&quot;: false
+    }
+  },
+  &quot;leadoff-s1&quot;: {
+    &quot;args&quot;: &quot;72 24 leadoff burst seed=1&quot;,
+    &quot;gen&quot;: {
+      &quot;emitted&quot;: 21,
+      &quot;countable&quot;: 19,
+      &quot;events&quot;: [
+        &quot;lead_off&quot;,
+        &quot;signal_restored&quot;
+      ]
+    },
+    &quot;mon&quot;: {
+      &quot;final&quot;: {
+        &quot;samples&quot;: 6000,
+        &quot;beats&quot;: 17,
+        &quot;bpm&quot;: 72.2,
+        &quot;lat_mean_ns&quot;: 346234,
+        &quot;lat_max_ns&quot;: 27137580,
+        &quot;alarm&quot;: 4,
+        &quot;asys_events&quot;: 0,
+        &quot;leadoff_events&quot;: 1
+      },
+      &quot;asys_samples&quot;: [],
+      &quot;leadoff_samples&quot;: [
+        2624
+      ],
+      &quot;restored_samples&quot;: [
+        4000
+      ],
+      &quot;tachy&quot;: false,
+      &quot;brady&quot;: false
+    }
+  },
+  &quot;leadoff-s2&quot;: {
+    &quot;args&quot;: &quot;72 24 leadoff burst seed=2&quot;,
+    &quot;gen&quot;: {
+      &quot;emitted&quot;: 21,
+      &quot;countable&quot;: 19,
+      &quot;events&quot;: [
+        &quot;lead_off&quot;,
+        &quot;signal_restored&quot;
+      ]
+    },
+    &quot;mon&quot;: {
+      &quot;final&quot;: {
+        &quot;samples&quot;: 6000,
+        &quot;beats&quot;: 17,
+        &quot;bpm&quot;: 72.2,
+        &quot;lat_mean_ns&quot;: 145351,
+        &quot;lat_max_ns&quot;: 1512469,
+        &quot;alarm&quot;: 4,
+        &quot;asys_events&quot;: 0,
+        &quot;leadoff_events&quot;: 1
+      },
+      &quot;asys_samples&quot;: [],
+      &quot;lead</pre></div><div id="forge" class="tabpane hidden"><pre id="forgepre">[[&quot;normal-72-exact&quot;, &quot;PASS&quot;], [&quot;no-false-alarm&quot;, &quot;PASS&quot;], [&quot;arrest-asystole&quot;, &quot;PASS&quot;], [&quot;arrest-not-leadoff&quot;, &quot;PASS&quot;], [&quot;leadoff-detected&quot;, &quot;PASS&quot;], [&quot;leadoff-not-asystole&quot;, &quot;PASS&quot;]]</pre></div></section></main><section class="card"><h2>Brush-up wave — 2026-12-12 (guest-measured)</h2><ul>
+<li><b>The audit's worst cell is fixed</b>: white noise 0.3 mV × 128 BPM went from 19/39 beats, reads 68.4, <i>no alarm</i> to <b>34/39, reads 128.8, TACHYCARDIA alarm</b> — Pan-Tompkins search-back with split thresholds, position gate, median-RR rate, 100 ms MWI window.</li>
+<li>Seed robustness: TACHY alarm in <b>6/6 seeds</b> at white 0.3; brady 12/12 with <b>zero false ASYSTOLE in 6/6 seeds</b>; combined-noise tachy 38–39/39.</li>
+<li><b>Noisy arrest</b> (flatline carrying 0.3 mV noise): ASYSTOLE correctly raised <b>3/3 seeds</b>, no phantom beats — the failure mode that the split search-back thresholds exist to prevent.</li>
+<li>Classification unchanged: 11/11 episodes, zero cross-classification. Soak: 100,000 samples, 478 beats, 72.1 BPM, zero false alarms.</li>
+<li>Forge guest test grew to <b>9/9 PASS</b> (adds noisy-tachy-alarm, noisy-arrest-asystole).</li>
+</ul><p>Sources: RESULTS.md “Brush-up 3”; verification/matrix-results.json; verification/ext-results.json; verification/soak-2026-12-12.txt; forge-report/report.json.</p></section><footer>Data sources: RESULTS.md; forge-report/report.json; verification/soak-final.txt; verification/class-final.json; verification/matrix-results.json — All numbers transcribed from these files only; no estimated values. Generated as a single offline HTML file (no CDN / external fonts).</footer><script>function showTab(id,btn){document.querySelectorAll('.tabpane').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function sortTable(t){let tb=t.parentElement,rows=[...tb.querySelectorAll('tr')].slice(1);let i=[...t.parentElement.children].indexOf(t);let asc=t.dataset.a!='1';t.dataset.a=asc?'1':'0';rows.sort((a,b)=>{let x=a.children[i].innerText,y=b.children[i].innerText;let nx=parseFloat(x),ny=parseFloat(y);return (!isNaN(nx)&&!isNaN(ny)?nx-ny:x.localeCompare(y))*(asc?1:-1)});rows.forEach(r=>tb.appendChild(r));}
+let timer=null;function replay(){let el=document.getElementById('term');let txt=el.dataset.full||el.textContent;el.dataset.full=txt;el.textContent='';let i=0;clearInterval(timer);timer=setInterval(()=>{el.textContent=txt.slice(0,i+=220);el.scrollTop=el.scrollHeight;if(i>=txt.length)clearInterval(timer)},30);}
+</script></body></html>

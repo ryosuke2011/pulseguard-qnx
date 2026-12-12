@@ -1,0 +1,11 @@
+ARGS: 42 20 brady burst seed=7 noise=0.1 wander=0.3 hum=0.15 muscle=0.2
+=== GEN ===
+ecg-gen: ground truth 42 BPM, 20s, scenario=brady seed=7 noise=0.100 wander=0.300 hum=0.150 muscle=0.200
+ecg-gen: done (200 batches) beats_emitted=13 beats_countable=12
+=== MON ===
+vitals-mon: listening (cycles_per_sec=1492302636)
+ALARM: BRADYCARDIA 42.0 BPM
+vitals-mon: HIST <50us=0 <100us=0 <250us=129 <500us=47 <1ms=14 <2ms=7 <5ms=3 >=5ms=0
+vitals-mon: FINAL samples=5000 beats=12 bpm=42.0 lat_mean=327184 ns lat_max=4929274 ns alarm=1 asys_events=0 leadoff_events=0 sb_beats=0
+PG-END-RUN rc=0
+

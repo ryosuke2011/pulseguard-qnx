@@ -1,0 +1,6 @@
+PulseGuard 100k-sample soak, brush-up wave detector (sb4), 2026-12-12
+ecg-gen: ground truth 72 BPM, 400s, scenario=normal seed=7 noise=0.010
+ecg-gen: done (4000 batches) beats_emitted=479 beats_countable=477
+vitals-mon: FINAL samples=100000 beats=478 bpm=72.1 lat_mean=171334 ns lat_max=22272251 ns alarm=0 asys_events=0 leadoff_events=0 sb_beats=0
+HIST <50us=0 <100us=882 <250us=2884 <500us=217 <1ms=10 <2ms=1 <5ms=0 >=5ms=6
+Verdict: no regression vs the pre-wave soak (478 beats, 72.0-72.1, zero false alarms).

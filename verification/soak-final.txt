@@ -1,0 +1,9 @@
+ 
+# 
+# 
+# echo "PG-BEGIN-""CAP"; cat /data/pgtest/mon.out; echo "PG-END-""CAP" rc=$?
+PG-BEGIN-CAP
+vitals-mon: listening (cycles_per_sec=1493732484)
+vitals-mon: HIST <50us=0 <100us=599 <250us=3257 <500us=125 <1ms=7 <2ms=2 <5ms=3 >=5ms=7
+vitals-mon: FINAL samples=100000 beats=478 bpm=72.0 lat_mean=166626 ns lat_max=20848572 ns alarm=0 asys_events=0 leadoff_events=0
+PG-END-CAP

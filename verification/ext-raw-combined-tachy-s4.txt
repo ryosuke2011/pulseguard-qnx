@@ -1,0 +1,11 @@
+ARGS: 128 20 tachy burst seed=4 noise=0.1 wander=0.3 hum=0.15 muscle=0.2
+=== GEN ===
+ecg-gen: ground truth 128 BPM, 20s, scenario=tachy seed=4 noise=0.100 wander=0.300 hum=0.150 muscle=0.200
+ecg-gen: done (200 batches) beats_emitted=42 beats_countable=39
+=== MON ===
+vitals-mon: listening (cycles_per_sec=1492302636)
+ALARM: TACHYCARDIA 128.2 BPM
+vitals-mon: HIST <50us=0 <100us=32 <250us=144 <500us=16 <1ms=6 <2ms=1 <5ms=1 >=5ms=0
+vitals-mon: FINAL samples=5000 beats=39 bpm=128.2 lat_mean=193555 ns lat_max=3742193 ns alarm=2 asys_events=0 leadoff_events=0 sb_beats=5
+PG-END-RUN rc=0
+

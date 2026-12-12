@@ -1,0 +1,14 @@
+ARGS: 72 24 leadoff seed=1
+=== GEN ===
+ecg-gen: ground truth 72 BPM, 24s, scenario=leadoff seed=1 noise=0.010 wander=0.000 hum=0.000 muscle=0.000
+ecg-gen: EVENT lead_off t=10.0
+ecg-gen: EVENT signal_restored t=16.0
+ecg-gen: done (240 batches) beats_emitted=21 beats_countable=19
+=== MON ===
+vitals-mon: listening (cycles_per_sec=1492302636)
+TECHNICAL: LEAD OFF - signal constant at 0.000 mV for 0.5 s (sample 2624)
+TECHNICAL: LEAD RESTORED - signal varying again (sample 4000)
+vitals-mon: HIST <50us=0 <100us=0 <250us=173 <500us=60 <1ms=6 <2ms=1 <5ms=0 >=5ms=0
+vitals-mon: FINAL samples=6000 beats=17 bpm=72.1 lat_mean=242674 ns lat_max=1397893 ns alarm=4 asys_events=0 leadoff_events=1 sb_beats=0
+PG-END-RUN rc=0
+

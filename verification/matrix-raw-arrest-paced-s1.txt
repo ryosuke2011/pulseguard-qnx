@@ -1,0 +1,13 @@
+ARGS: 72 20 arrest seed=1
+=== GEN ===
+ecg-gen: ground truth 72 BPM, 20s, scenario=arrest seed=1 noise=0.010 wander=0.000 hum=0.000 muscle=0.000
+ecg-gen: EVENT flatline_start t=10.0
+ecg-gen: EVENT signal_restored t=14.0
+ecg-gen: done (200 batches) beats_emitted=18 beats_countable=16
+=== MON ===
+vitals-mon: listening (cycles_per_sec=1492302636)
+ALARM: ASYSTOLE - no QRS for 2.0 s (sample 2866)
+vitals-mon: HIST <50us=0 <100us=1 <250us=146 <500us=48 <1ms=5 <2ms=0 <5ms=0 >=5ms=0
+vitals-mon: FINAL samples=5000 beats=17 bpm=72.1 lat_mean=242747 ns lat_max=834110 ns alarm=3 asys_events=1 leadoff_events=0 sb_beats=0
+PG-END-RUN rc=0
+

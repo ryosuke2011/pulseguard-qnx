@@ -1,0 +1,548 @@
+{
+  "clean-normal": {
+    "args": "72 20 normal burst seed=7 ",
+    "gen": {
+      "emitted": 23,
+      "countable": 21,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 22,
+        "bpm": 72.0,
+        "lat_mean_ns": 147274,
+        "lat_max_ns": 918789,
+        "alarm": 0,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    },
+    "scenario": "normal"
+  },
+  "clean-tachy": {
+    "args": "128 20 tachy burst seed=7 ",
+    "gen": {
+      "emitted": 42,
+      "countable": 39,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 39,
+        "bpm": 128.0,
+        "lat_mean_ns": 170258,
+        "lat_max_ns": 3456231,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "tachy"
+  },
+  "clean-brady": {
+    "args": "42 20 brady burst seed=7 ",
+    "gen": {
+      "emitted": 13,
+      "countable": 12,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 13,
+        "bpm": 42.2,
+        "lat_mean_ns": 149746,
+        "lat_max_ns": 3340638,
+        "alarm": 1,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": true
+    },
+    "scenario": "brady"
+  },
+  "white0.1-normal": {
+    "args": "72 20 normal burst seed=7 noise=0.1",
+    "gen": {
+      "emitted": 23,
+      "countable": 21,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 22,
+        "bpm": 72.0,
+        "lat_mean_ns": 167824,
+        "lat_max_ns": 2662394,
+        "alarm": 0,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    },
+    "scenario": "normal"
+  },
+  "white0.1-tachy": {
+    "args": "128 20 tachy burst seed=7 noise=0.1",
+    "gen": {
+      "emitted": 42,
+      "countable": 39,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 39,
+        "bpm": 128.0,
+        "lat_mean_ns": 150353,
+        "lat_max_ns": 3593896,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "tachy"
+  },
+  "white0.1-brady": {
+    "args": "42 20 brady burst seed=7 noise=0.1",
+    "gen": {
+      "emitted": 13,
+      "countable": 12,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 14,
+        "bpm": 45.9,
+        "lat_mean_ns": 158618,
+        "lat_max_ns": 3964515,
+        "alarm": 1,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": true
+    },
+    "scenario": "brady"
+  },
+  "white0.3-normal": {
+    "args": "72 20 normal burst seed=7 noise=0.3",
+    "gen": {
+      "emitted": 23,
+      "countable": 21,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 74,
+        "bpm": 245.4,
+        "lat_mean_ns": 150777,
+        "lat_max_ns": 3477901,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "normal"
+  },
+  "white0.3-tachy": {
+    "args": "128 20 tachy burst seed=7 noise=0.3",
+    "gen": {
+      "emitted": 42,
+      "countable": 39,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 74,
+        "bpm": 247.2,
+        "lat_mean_ns": 178370,
+        "lat_max_ns": 3347697,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "tachy"
+  },
+  "white0.3-brady": {
+    "args": "42 20 brady burst seed=7 noise=0.3",
+    "gen": {
+      "emitted": 13,
+      "countable": 12,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 74,
+        "bpm": 245.4,
+        "lat_mean_ns": 223828,
+        "lat_max_ns": 3967095,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "brady"
+  },
+  "wander0.3-normal": {
+    "args": "72 20 normal burst seed=7 wander=0.3",
+    "gen": {
+      "emitted": 23,
+      "countable": 21,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 22,
+        "bpm": 72.0,
+        "lat_mean_ns": 139349,
+        "lat_max_ns": 901436,
+        "alarm": 0,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    },
+    "scenario": "normal"
+  },
+  "wander0.3-tachy": {
+    "args": "128 20 tachy burst seed=7 wander=0.3",
+    "gen": {
+      "emitted": 42,
+      "countable": 39,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 39,
+        "bpm": 128.0,
+        "lat_mean_ns": 153926,
+        "lat_max_ns": 3586555,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "tachy"
+  },
+  "wander0.3-brady": {
+    "args": "42 20 brady burst seed=7 wander=0.3",
+    "gen": {
+      "emitted": 13,
+      "countable": 12,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 13,
+        "bpm": 42.2,
+        "lat_mean_ns": 155528,
+        "lat_max_ns": 3719400,
+        "alarm": 1,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": true
+    },
+    "scenario": "brady"
+  },
+  "hum0.15-normal": {
+    "args": "72 20 normal burst seed=7 hum=0.15",
+    "gen": {
+      "emitted": 23,
+      "countable": 21,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 75,
+        "bpm": 250.0,
+        "lat_mean_ns": 153203,
+        "lat_max_ns": 3304557,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "normal"
+  },
+  "hum0.15-tachy": {
+    "args": "128 20 tachy burst seed=7 hum=0.15",
+    "gen": {
+      "emitted": 42,
+      "countable": 39,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 24,
+        "bpm": 75.9,
+        "lat_mean_ns": 135227,
+        "lat_max_ns": 997076,
+        "alarm": 0,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    },
+    "scenario": "tachy"
+  },
+  "hum0.15-brady": {
+    "args": "42 20 brady burst seed=7 hum=0.15",
+    "gen": {
+      "emitted": 13,
+      "countable": 12,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 75,
+        "bpm": 248.7,
+        "lat_mean_ns": 230379,
+        "lat_max_ns": 3542220,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "brady"
+  },
+  "muscle0.2-normal": {
+    "args": "72 20 normal burst seed=7 muscle=0.2",
+    "gen": {
+      "emitted": 23,
+      "countable": 21,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 65,
+        "bpm": 166.2,
+        "lat_mean_ns": 166189,
+        "lat_max_ns": 3188512,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "normal"
+  },
+  "muscle0.2-tachy": {
+    "args": "128 20 tachy burst seed=7 muscle=0.2",
+    "gen": {
+      "emitted": 42,
+      "countable": 39,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 36,
+        "bpm": 120.5,
+        "lat_mean_ns": 158694,
+        "lat_max_ns": 3449392,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "tachy"
+  },
+  "muscle0.2-brady": {
+    "args": "42 20 brady burst seed=7 muscle=0.2",
+    "gen": {
+      "emitted": 13,
+      "countable": 12,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 74,
+        "bpm": 245.4,
+        "lat_mean_ns": 158230,
+        "lat_max_ns": 3318154,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "brady"
+  },
+  "combined-normal": {
+    "args": "72 20 normal burst seed=7 noise=0.1 wander=0.3 hum=0.15 muscle=0.2",
+    "gen": {
+      "emitted": 23,
+      "countable": 21,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 75,
+        "bpm": 247.7,
+        "lat_mean_ns": 143437,
+        "lat_max_ns": 2911234,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "normal"
+  },
+  "combined-tachy": {
+    "args": "128 20 tachy burst seed=7 noise=0.1 wander=0.3 hum=0.15 muscle=0.2",
+    "gen": {
+      "emitted": 42,
+      "countable": 39,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 74,
+        "bpm": 245.4,
+        "lat_mean_ns": 151988,
+        "lat_max_ns": 3419668,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "tachy"
+  },
+  "combined-brady": {
+    "args": "42 20 brady burst seed=7 noise=0.1 wander=0.3 hum=0.15 muscle=0.2",
+    "gen": {
+      "emitted": 13,
+      "countable": 12,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 75,
+        "bpm": 246.9,
+        "lat_mean_ns": 148026,
+        "lat_max_ns": 3135139,
+        "alarm": 2,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": true,
+      "brady": false
+    },
+    "scenario": "brady"
+  }
+}

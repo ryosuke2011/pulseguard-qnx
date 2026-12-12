@@ -1,0 +1,11 @@
+ARGS: 72 20 normal burst seed=7 noise=0.3
+=== GEN ===
+ecg-gen: ground truth 72 BPM, 20s, scenario=normal seed=7 noise=0.300 wander=0.000 hum=0.000 muscle=0.000
+ecg-gen: done (200 batches) beats_emitted=23 beats_countable=21
+=== MON ===
+vitals-mon: listening (cycles_per_sec=1493732484)
+ALARM: TACHYCARDIA 250.0 BPM
+vitals-mon: HIST <50us=0 <100us=41 <250us=152 <500us=3 <1ms=2 <2ms=1 <5ms=1 >=5ms=0
+vitals-mon: FINAL samples=5000 beats=74 bpm=245.4 lat_mean=150777 ns lat_max=3477901 ns alarm=2 asys_events=0 leadoff_events=0
+PG-END-RUN rc=0
+

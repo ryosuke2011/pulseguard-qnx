@@ -1,0 +1,339 @@
+{
+  "arrest-s1": {
+    "args": "72 20 arrest burst seed=1",
+    "gen": {
+      "emitted": 18,
+      "countable": 16,
+      "events": [
+        "flatline_start",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 17,
+        "bpm": 72.1,
+        "lat_mean_ns": 172368,
+        "lat_max_ns": 1420244,
+        "alarm": 3,
+        "asys_events": 1,
+        "leadoff_events": 0
+      },
+      "asys_samples": [
+        2866
+      ],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "arrest-s2": {
+    "args": "72 20 arrest burst seed=2",
+    "gen": {
+      "emitted": 18,
+      "countable": 16,
+      "events": [
+        "flatline_start",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 17,
+        "bpm": 72.1,
+        "lat_mean_ns": 143984,
+        "lat_max_ns": 1354027,
+        "alarm": 3,
+        "asys_events": 1,
+        "leadoff_events": 0
+      },
+      "asys_samples": [
+        2866
+      ],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "arrest-s3": {
+    "args": "72 20 arrest burst seed=3",
+    "gen": {
+      "emitted": 18,
+      "countable": 16,
+      "events": [
+        "flatline_start",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 17,
+        "bpm": 72.1,
+        "lat_mean_ns": 334488,
+        "lat_max_ns": 17626369,
+        "alarm": 3,
+        "asys_events": 1,
+        "leadoff_events": 0
+      },
+      "asys_samples": [
+        2866
+      ],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "arrest-paced-s1": {
+    "args": "72 20 arrest seed=1",
+    "gen": {
+      "emitted": 18,
+      "countable": 16,
+      "events": [
+        "flatline_start",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 17,
+        "bpm": 72.1,
+        "lat_mean_ns": 234316,
+        "lat_max_ns": 2313948,
+        "alarm": 3,
+        "asys_events": 1,
+        "leadoff_events": 0
+      },
+      "asys_samples": [
+        2866
+      ],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "leadoff-s1": {
+    "args": "72 24 leadoff burst seed=1",
+    "gen": {
+      "emitted": 21,
+      "countable": 19,
+      "events": [
+        "lead_off",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 6000,
+        "beats": 17,
+        "bpm": 72.2,
+        "lat_mean_ns": 346234,
+        "lat_max_ns": 27137580,
+        "alarm": 4,
+        "asys_events": 0,
+        "leadoff_events": 1
+      },
+      "asys_samples": [],
+      "leadoff_samples": [
+        2624
+      ],
+      "restored_samples": [
+        4000
+      ],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "leadoff-s2": {
+    "args": "72 24 leadoff burst seed=2",
+    "gen": {
+      "emitted": 21,
+      "countable": 19,
+      "events": [
+        "lead_off",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 6000,
+        "beats": 17,
+        "bpm": 72.2,
+        "lat_mean_ns": 145351,
+        "lat_max_ns": 1512469,
+        "alarm": 4,
+        "asys_events": 0,
+        "leadoff_events": 1
+      },
+      "asys_samples": [],
+      "leadoff_samples": [
+        2624
+      ],
+      "restored_samples": [
+        4000
+      ],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "leadoff-s3": {
+    "args": "72 24 leadoff burst seed=3",
+    "gen": {
+      "emitted": 21,
+      "countable": 19,
+      "events": [
+        "lead_off",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 6000,
+        "beats": 17,
+        "bpm": 72.2,
+        "lat_mean_ns": 138561,
+        "lat_max_ns": 1265758,
+        "alarm": 4,
+        "asys_events": 0,
+        "leadoff_events": 1
+      },
+      "asys_samples": [],
+      "leadoff_samples": [
+        2624
+      ],
+      "restored_samples": [
+        4000
+      ],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "leadoffrail-s1": {
+    "args": "72 24 leadoffrail burst seed=1",
+    "gen": {
+      "emitted": 21,
+      "countable": 19,
+      "events": [
+        "lead_off",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 6000,
+        "beats": 19,
+        "bpm": 75.5,
+        "lat_mean_ns": 142748,
+        "lat_max_ns": 3299847,
+        "alarm": 4,
+        "asys_events": 0,
+        "leadoff_events": 1
+      },
+      "asys_samples": [],
+      "leadoff_samples": [
+        2624
+      ],
+      "restored_samples": [
+        4000
+      ],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "leadoffrail-s2": {
+    "args": "72 24 leadoffrail burst seed=2",
+    "gen": {
+      "emitted": 21,
+      "countable": 19,
+      "events": [
+        "lead_off",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 6000,
+        "beats": 19,
+        "bpm": 75.5,
+        "lat_mean_ns": 147589,
+        "lat_max_ns": 3969435,
+        "alarm": 4,
+        "asys_events": 0,
+        "leadoff_events": 1
+      },
+      "asys_samples": [],
+      "leadoff_samples": [
+        2624
+      ],
+      "restored_samples": [
+        4000
+      ],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "leadoff-paced-s1": {
+    "args": "72 24 leadoff seed=1",
+    "gen": {
+      "emitted": 21,
+      "countable": 19,
+      "events": [
+        "lead_off",
+        "signal_restored"
+      ]
+    },
+    "mon": {
+      "final": {
+        "samples": 6000,
+        "beats": 17,
+        "bpm": 72.2,
+        "lat_mean_ns": 216119,
+        "lat_max_ns": 961929,
+        "alarm": 4,
+        "asys_events": 0,
+        "leadoff_events": 1
+      },
+      "asys_samples": [],
+      "leadoff_samples": [
+        2624
+      ],
+      "restored_samples": [
+        4000
+      ],
+      "tachy": false,
+      "brady": false
+    }
+  },
+  "normal-ctl-s1": {
+    "args": "72 20 normal burst seed=1",
+    "gen": {
+      "emitted": 23,
+      "countable": 21,
+      "events": []
+    },
+    "mon": {
+      "final": {
+        "samples": 5000,
+        "beats": 22,
+        "bpm": 72.0,
+        "lat_mean_ns": 582126,
+        "lat_max_ns": 59139274,
+        "alarm": 0,
+        "asys_events": 0,
+        "leadoff_events": 0
+      },
+      "asys_samples": [],
+      "leadoff_samples": [],
+      "restored_samples": [],
+      "tachy": false,
+      "brady": false
+    }
+  }
+}

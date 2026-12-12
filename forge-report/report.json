@@ -1,0 +1,108 @@
+{
+  "project": "qnx-pulseguard",
+  "started": "2026-12-11T18:51:04+0000",
+  "stages": {
+    "build": {
+      "ok": true,
+      "rc": 0,
+      "seconds": 0.08,
+      "log_tail": [
+        "make: Entering directory '/home/hatch/workspace/hackathon-relate/qnx-pulseguard'",
+        "make: Nothing to be done for 'all'.",
+        "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-pulseguard'"
+      ],
+      "artifacts": [
+        {
+          "file": "build/ecg-gen",
+          "size": 13904,
+          "sha256": "6e4f8ae54baa5f57c9edab6a38909e658909335637e99502eda25c6656053955"
+        },
+        {
+          "file": "build/vitals-log",
+          "size": 9432,
+          "sha256": "51148c0b1ba0e4512b2baf9667266a079104683b6302a372d89522735937535a"
+        },
+        {
+          "file": "build/vitals-mon",
+          "size": 19192,
+          "sha256": "140315c3cbff0daeb21870b9d3f2cf9154e5cc7c2f50706c03b654a5fe80b6e4"
+        }
+      ]
+    },
+    "boot": {
+      "ok": true,
+      "reused": true,
+      "seconds": 0.01
+    },
+    "deploy": {
+      "ok": true,
+      "files": [
+        "build/ecg-gen",
+        "build/vitals-log",
+        "build/vitals-mon",
+        "guest-test.sh"
+      ]
+    },
+    "test": {
+      "ok": true,
+      "seconds": 76.35,
+      "results": [
+        {
+          "name": "normal-72-exact",
+          "result": "PASS"
+        },
+        {
+          "name": "no-false-alarm",
+          "result": "PASS"
+        },
+        {
+          "name": "arrest-asystole",
+          "result": "PASS"
+        },
+        {
+          "name": "arrest-not-leadoff",
+          "result": "PASS"
+        },
+        {
+          "name": "leadoff-detected",
+          "result": "PASS"
+        },
+        {
+          "name": "leadoff-not-asystole",
+          "result": "PASS"
+        },
+        {
+          "name": "noisy-tachy-alarm",
+          "result": "PASS"
+        },
+        {
+          "name": "noisy-arrest-asystole",
+          "result": "PASS"
+        },
+        {
+          "name": "noisy-arrest-not-leadoff",
+          "result": "PASS"
+        }
+      ],
+      "transcript_tail": [
+        "ecg-gen: EVENT lead_off t=10.0",
+        "ecg-gen: EVENT signal_restored t=16.0",
+        "ecg-gen: done (240 batches) beats_emitted=21 beats_countable=19",
+        "FORGE-RESULT: PASS leadoff-detected",
+        "FORGE-RESULT: PASS leadoff-not-asystole",
+        "ecg-gen: ground truth 128 BPM, 20s, scenario=tachy seed=7 noise=0.300 wander=0.000 hum=0.000 muscle=0.000",
+        "ecg-gen: done (200 batches) beats_emitted=42 beats_countable=39",
+        "FORGE-RESULT: PASS noisy-tachy-alarm",
+        "ecg-gen: ground truth 72 BPM, 20s, scenario=arrest seed=1 noise=0.300 wander=0.000 hum=0.000 muscle=0.000",
+        "ecg-gen: EVENT flatline_start t=10.0",
+        "ecg-gen: EVENT signal_restored t=14.0",
+        "ecg-gen: done (200 batches) beats_emitted=18 beats_countable=16",
+        "FORGE-RESULT: PASS noisy-arrest-asystole",
+        "FORGE-RESULT: PASS noisy-arrest-not-leadoff",
+        "FORGE-END-TEST rc=0"
+      ]
+    }
+  },
+  "verdict": "PASS",
+  "note": "all stages passed"
+}
